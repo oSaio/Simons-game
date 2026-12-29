@@ -7,7 +7,8 @@ var userClickedPattern = [];
 var started = false;
 var level = 0;
 
-$(document).on("keydown", function () {
+// Start with any key, or a tap/click anywhere on the page
+$(document).on("keydown click", function () {
     if (!started) {
 
         $("#level-title").text("Level " + level);
@@ -17,7 +18,20 @@ $(document).on("keydown", function () {
     }
 });
 
-$(".btn").on("click", function () {
+$(".btn").on("click", function (event) {
+
+    // Before the game starts, let the tap reach the document so it starts the game
+    if (!started) {
+        return;
+    }
+
+    // Otherwise a wrong answer would restart the game straight away
+    event.stopPropagation();
+
+    // Ignore extra taps while waiting for the next level
+    if (userClickedPattern.length === gamePattern.length) {
+        return;
+    }
 
     var userChosenColor = $(this).attr("id");
     userClickedPattern.push(userChosenColor);
@@ -115,7 +129,7 @@ function checkAnswer(currentLevel) {
         setTimeout(() => {
             $("body").removeClass("game-over")
         }, 200);
-        $("h1").text("Game Over, Press Any Key to Restart");
+        $("h1").text("Game Over, Tap or Press Any Key to Restart");
         startOver();
     }
 } 

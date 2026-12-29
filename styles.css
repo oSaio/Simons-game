@@ -1,6 +1,12 @@
 body {
   text-align: center;
   background-color: #011F3F;
+  display: flow-root;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
+  cursor: pointer; /* iPhones only send taps on the page background with this set */
+  touch-action: manipulation; /* no zoom on quick double taps */
 }
 
 #level-title {
@@ -50,4 +56,23 @@ body {
 .pressed {
   box-shadow: 0 0 20px white;
   background-color: grey;
+}
+
+@media (max-width: 700px) {
+  #level-title {
+    font-size: 1.25rem;
+    line-height: 1.6;
+    margin: 10% 5%;
+  }
+
+  .container {
+    width: 100%;
+  }
+
+  .btn {
+    width: 34vw;
+    height: 34vw;
+    margin: 2vw;
+    border-width: 6px;
+  }
 }
